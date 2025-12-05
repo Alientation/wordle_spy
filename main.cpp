@@ -179,7 +179,7 @@ public:
             }
 
 
-            constexpr U8 kWhichGuess = 1;
+            constexpr U8 kWhichGuess = 0;
             if (guess_results.size () <= kWhichGuess)
             {
                 continue;
@@ -292,6 +292,10 @@ int main(int argc, char *argv[])
             std::cout << "Commands:\n";
             std::cout << "q, quit:\n";
             std::cout << "h, help:\n";
+            std::cout << "r, run <file> <result_pattern>:\n\t<file> - path to a data file containing the previous wordle answers and player's guess results in the form\n\n";
+            std::cout << "<wordle answer>\n<guess 1's result pattern>\n<guess 2's result pattern>\n...\n\n";
+            std::cout << "with a newline in between each day's wordle.\nThe result pattern is of the form GREEN(G), YELLOW(Y), GRAY(B).\n";
+            std::cout << "So if a player's guess resulted in 2 GREENs, followed by 1 YELLOW, and 2 GRAYs, the corresponding encoding would be 'GGYBB'.\n";
             std::cout << std::endl;
         }
         else if (args[0] == "r" || args[0] == "run")
